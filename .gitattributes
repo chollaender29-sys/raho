@@ -1,0 +1,8 @@
+# Windows-Batchdatei muss mit Windows-Zeilenenden gespeichert bleiben, sonst startet sie nicht zuverlässig
+*.bat text eol=crlf
+# Bilder und PDFs nie umwandeln
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.pdf binary

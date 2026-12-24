@@ -1,0 +1,59 @@
+# OPTIONAL: lädt die fertige Website automatisch per SFTP auf einen IONOS-Webspace (nur sinnvoll, wenn die Seite
+# bei IONOS liegen soll und der Tarif SFTP/SSH-Zugang hat). Automatische Läufe (bei Änderungen und nachts) finden nur statt,
+# wenn die Variable IONOS_AKTIV auf "true" gesetzt ist. Von Hand starten kann man ihn immer (Trockenlauf).
+# Einrichtung: SETUP-Christian.md, Abschnitt 5, Variante B.
+#
+# NICHT GETESTET (kein IONOS-Zugang zum Ausprobieren). Beim ersten Mal unbedingt als "Trockenlauf" starten
+# (Actions -> "Auf IONOS hochladen" -> Run workflow, Haken bei Trockenlauf lassen): dann wird nur angezeigt, was passieren würde.
+# Es wird nichts auf dem Webspace gelöscht; Dateien, die es nicht mehr gibt, bleiben dort liegen.
+name: Auf IONOS hochladen (optional)
+
+on:
+  workflow_dispatch:
+    inputs:
+      trockenlauf:
+        description: "Trockenlauf: nur anzeigen, nichts hochladen"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "47 3 * * *"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ionos
+  cancel-in-progress: false
+
+jobs:
+  hochladen:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.IONOS_AKTIV == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Website für IONOS bauen (ohne Vorschau-Sperre, im Hauptverzeichnis)
+        run: python site/build.py --out ionos-paket --ionos
+      - name: Bilder und Downloads als "alt" markieren
+        # Damit nur geänderte Bilder (andere Dateigröße) erneut hochgeladen werden; Seiten, Stylesheet usw. gehen immer mit.
+        run: find ionos-paket/bilder ionos-paket/downloads -type f -exec touch -d '2020-01-01' {} + 2>/dev/null || true
+      - name: lftp installieren
+        run: sudo apt-get update && sudo apt-get install -y lftp
+      - name: Hochladen
+        env:
+          IONOS_HOST: ${{ secrets.IONOS_HOST }}
+          IONOS_USER: ${{ secrets.IONOS_USER }}
+          IONOS_PASSWORT: ${{ secrets.IONOS_PASSWORT }}
+          IONOS_ZIELORDNER: ${{ vars.IONOS_ZIELORDNER }}
+          TROCKENLAUF: ${{ inputs.trockenlauf }}
+        run: |
+          ZIEL="${IONOS_ZIELORDNER:-/}"
+          DRY=""
+          if [ "$TROCKENLAUF" = "true" ]; then DRY="--dry-run"; fi
+          lftp -u "$IONOS_USER","$IONOS_PASSWORT" "sftp://$IONOS_HOST" -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; mirror -R $DRY --parallel=3 --verbose ionos-paket \"$ZIEL\"; bye"

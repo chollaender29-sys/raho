@@ -1,0 +1,199 @@
+# Pages CMS – Redaktionsoberfläche (https://pagescms.org). NOCH NICHT in der echten Umgebung getestet.
+# Beschreibt, was Barbara bearbeiten kann. Die Website selbst baut sich danach automatisch (siehe .github/workflows/deploy.yml).
+
+media:
+  - name: bilder
+    label: Bilder
+    input: public/bilder
+    output: /bilder
+    extensions: [jpg, jpeg, png, webp]
+  - name: downloads
+    label: Dateien zum Herunterladen (PDF)
+    input: public/downloads
+    output: /downloads
+    extensions: [pdf]
+
+content:
+  # ------------------------------------------------------------------ Termine
+  - name: termine
+    label: Termine (Konzerte)
+    type: collection
+    path: content/termine
+    filename: "{fields.datum}-{primary}.md"
+    view:
+      fields: [titel, datum, ort]
+      default: { sort: datum, order: desc }
+    fields:
+      - { name: titel, label: Titel, type: string, required: true, description: "z. B. Weihnachtskonzert" }
+      - name: datum
+        label: Datum
+        type: date
+        required: true
+        default: ""
+        options: { format: "yyyy-MM-dd" }
+      - name: uhrzeit
+        label: Uhrzeit
+        type: string
+        description: "z. B. 17:00. Leer lassen, wenn unbekannt."
+        pattern: { regex: '^$|^\d{1,2}[:.]\d{2}$', message: "Bitte so eingeben: 17:00" }
+      - { name: datum_text, label: Ungefähres Datum, type: string, description: 'Nur ausfüllen, wenn das genaue Datum unbekannt ist (z. B. "2017"). Wird statt des Datums angezeigt.' }
+      - { name: ort, label: Veranstaltungsort, type: string, description: "z. B. Burg Lüdinghausen" }
+      - { name: adresse, label: Adresse, type: string, description: "z. B. Amthaus 14, 59348 Lüdinghausen" }
+      - name: ensemble
+        label: Ensemble (optional)
+        type: reference
+        description: "Wählen Sie die Seite des Ensembles. Der Termin erscheint dann auch auf dieser Seite."
+        options: { collection: seiten, value: "{path}", label: "{fields.titel}", search: titel }
+      - { name: mitwirkende, label: Mitwirkende, type: text, description: "Eine Person pro Zeile, z. B. Anna Beispiel, Violine" }
+      - { name: beschreibung, label: Beschreibung, type: rich-text, description: "Programm, Eintritt, Hinweise" }
+      - name: bilder
+        label: Bilder (Plakat, Fotos, Zeitungsausschnitt)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{alt}" } }
+        fields:
+          - { name: bild, label: Bild, type: image, options: { media: bilder } }
+          - { name: alt, label: Bildbeschreibung (für Sehbehinderte), type: string, description: "z. B. Plakat: Weihnachtskonzert am 10.12." }
+          - { name: unterschrift, label: Bildunterschrift (optional), type: string }
+
+  # ------------------------------------------------------------------ Seiten
+  - name: seiten
+    label: Seiten
+    type: collection
+    path: content/seiten
+    filename: "{primary}.md"
+    view:
+      fields: [titel, menue, reihenfolge]
+      default: { sort: reihenfolge, order: asc }
+    fields:
+      - { name: titel, label: Seitentitel (erscheint im Menü), type: string, required: true }
+      - name: menue
+        label: "Wo soll die Seite im Menü stehen?"
+        type: select
+        default: haupt
+        options:
+          values:
+            - { value: haupt, label: Hauptmenü }
+            - { value: fuss, label: Fußzeile (z. B. Impressum) }
+            - { value: keins, label: Nicht im Menü }
+      - { name: menue_gruppe, label: Aufklappmenü (optional), type: string, description: 'Seiten mit gleichem Namen erscheinen gemeinsam in einem Aufklappmenü, z. B. "Ensembles".' }
+      - { name: reihenfolge, label: Reihenfolge im Menü, type: number, description: "Kleinere Zahl = weiter vorne" }
+      - { name: beschreibung, label: Kurzbeschreibung für Google, type: text, description: "1 bis 2 Sätze" }
+      - { name: seo_titel, label: Titel für Google (optional), type: string }
+      - { name: adresse, label: Adresse der Seite, type: string, description: "Nur ändern, wenn es nötig ist, z. B. /unterricht/. Leer lassen für eine neue Seite." }
+      - name: layout
+        label: Aussehen
+        type: select
+        default: normal
+        options:
+          values:
+            - { value: normal, label: Normale Seite }
+            - { value: start, label: Startseite mit großem Foto }
+      - { name: versteckt, label: "Versteckt (nicht in Google, nicht in der Sitemap)", type: boolean }
+      - name: bloecke
+        label: Inhalt der Seite
+        type: block
+        blockKey: typ
+        list: { collapsible: { collapsed: true, summary: "{typ}" } }
+        blocks:
+          - name: text
+            label: Text
+            fields:
+              - { name: text, label: Text, type: rich-text }
+          - name: ueberschrift
+            label: Überschrift
+            fields:
+              - { name: text, label: Überschrift, type: string }
+              - name: ebene
+                label: Größe
+                type: select
+                default: "2"
+                options:
+                  values:
+                    - { value: "1", label: Groß (Seitentitel) }
+                    - { value: "2", label: Mittel }
+                    - { value: "3", label: Klein }
+          - name: bild
+            label: Bild
+            fields:
+              - { name: bild, label: Bild, type: image, options: { media: bilder } }
+              - { name: alt, label: Bildbeschreibung (für Sehbehinderte), type: string }
+              - { name: unterschrift, label: Bildunterschrift (optional), type: string }
+              - { name: link, label: Verlinkt auf Seite (optional), type: string, description: "z. B. /kontakt/" }
+          - name: bild_text
+            label: Bild mit Text daneben
+            fields:
+              - { name: bild, label: Bild, type: image, options: { media: bilder } }
+              - { name: alt, label: Bildbeschreibung, type: string }
+              - name: position
+                label: Bild steht
+                type: select
+                default: rechts
+                options:
+                  values:
+                    - { value: links, label: links }
+                    - { value: rechts, label: rechts }
+              - { name: text, label: Text, type: rich-text }
+          - name: galerie
+            label: Fotogalerie
+            fields:
+              - name: bilder
+                label: Bilder
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{alt}" } }
+                fields:
+                  - { name: bild, label: Bild, type: image, options: { media: bilder } }
+                  - { name: alt, label: Bildbeschreibung, type: string }
+          - name: trenner
+            label: Trennlinie
+            fields:
+              - { name: notiz, label: Notiz (erscheint nicht auf der Seite), type: string }
+          - name: termine_liste
+            label: Liste von Terminen (automatisch)
+            fields:
+              - { name: ueberschrift, label: Überschrift (optional), type: string }
+              - name: modus
+                label: "Welche Termine?"
+                type: select
+                default: aktuell
+                options:
+                  values:
+                    - { value: aktuell, label: "Nächste Termine (wenn keine geplant sind, die zuletzt stattgefundenen)" }
+                    - { value: kommend, label: Nur kommende Termine }
+                    - { value: vergangen, label: Vergangene Termine (neueste zuerst) }
+                    - { value: alle, label: Alle Termine (neueste zuerst) }
+              - { name: anzahl, label: "Wie viele höchstens?", type: number, description: "0 oder leer = alle" }
+              - { name: rueckblick, label: "Wie viele zuletzt stattgefundene zeigen, wenn nichts geplant ist?", type: number }
+              - { name: nach_jahr, label: Nach Jahren gruppieren, type: boolean }
+              - name: ensemble
+                label: Nur Termine dieses Ensembles (optional)
+                type: reference
+                options: { collection: seiten, value: "{path}", label: "{fields.titel}", search: titel }
+          - name: download
+            label: Datei zum Herunterladen
+            fields:
+              - { name: titel, label: Beschriftung, type: string }
+              - { name: datei, label: Datei, type: file, options: { media: downloads } }
+          - name: kontaktformular
+            label: Kontakt (E-Mail und Telefon)
+            fields:
+              - { name: notiz, label: Notiz (erscheint nicht auf der Seite), type: string }
+
+  # ------------------------------------------------------------------ Einstellungen
+  - name: kontakt
+    label: Kontaktdaten und Seitentitel
+    type: file
+    path: content/einstellungen/kontakt.yml
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: untertitel, label: Untertitel unter dem Namen, type: string }
+      - { name: telefon, label: Telefon, type: string }
+      - { name: email, label: E-Mail, type: string }
+      - { name: anschrift, label: Anschrift (Fußzeile), type: string }
+      - { name: standard_beschreibung, label: Standard-Beschreibung für Google, type: text }
+      - { name: website_adresse, label: Adresse der Website (nicht ändern), type: string }
+      - { name: formular_url, label: Adresse eines Formular-Dienstes (nur für Fortgeschrittene), type: string, description: "Leer lassen. Ohne Eintrag zeigt die Kontaktseite E-Mail und Telefon." }
+
+actions:
+  - name: veroeffentlichen
+    label: Website jetzt neu veröffentlichen
+    workflow: deploy.yml

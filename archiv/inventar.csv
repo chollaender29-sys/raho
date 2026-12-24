@@ -1,0 +1,17 @@
+﻿Nr;Seite;Alte URL;Textdatei;Text gesichert;Bilder auf Seite;davon in guter Qualität;davon Original nachzuladen;Neue Struktur (Ziel);Migriert;Geprüft;Bemerkung
+00;Home;https://www.ravenstein-hollaender.de/;seiten/00-home.md;ja;1;1;0;Einzelseite Start;;;
+01;Über mich;https://www.ravenstein-hollaender.de/%C3%BCber-mich/;seiten/01-ueber-mich.md;ja;1;1;0;Einzelseite;;;Link 'Streicherkurse für erwachsene Anfänger' ohne Ziel (javascript:void) – klären
+02;B.RAHOLL - Viola, Jazz und eigene Musik;https://www.ravenstein-hollaender.de/b-raholl/;seiten/02-b-raholl.md;ja;2;2;0;Einzelseite (Kompositionen, Downloads);;;"FAMILY GROOVE.pdf liegt auf OneDrive (Link auf Seite 15) – PDF sichern; 'HAPPY CHRISTMAS'-Noten: Datei klären"
+03;Aktuelles;https://www.ravenstein-hollaender.de/aktuelles/;seiten/03-aktuelles.md;ja;24;24;0;Sammlung Konzerte (kommend) + Fotos;;;"Neuester Termin 10.12.2026 (bereits vergangen); Block '17. Dezember 2023' steht 3x identisch im Original; alte Termine 2023 – Aktualität klären"
+04;Iliria Streichquartett;https://www.ravenstein-hollaender.de/iliria-streichquartett/;seiten/04-iliria-streichquartett.md;ja;0;0;0;Ensemble;;;
+05;Camerata Bottrop 2021;https://www.ravenstein-hollaender.de/camerata-bottrop-2021/;seiten/05-camerata-bottrop-2021.md;ja;3;3;0;Ensemble + Konzerte;;;
+06;TRIO Camerata Bottrop 2020;https://www.ravenstein-hollaender.de/trio-camerata-bottrop-2020/;seiten/06-trio-camerata-bottrop-2020.md;ja;2;2;0;Ensemble;;;
+07;Bottroper Klavierquintett;https://www.ravenstein-hollaender.de/bottroper-klavierquintett/;seiten/07-bottroper-klavierquintett.md;ja;13;13;0;Ensemble;;;
+08;Kritiken und Fotos;https://www.ravenstein-hollaender.de/kritiken-und-fotos/;seiten/08-kritiken-und-fotos.md;ja;69;69;0;Sammlung Kritiken + Galerie;;;"Zeitungskritiken als Bilder: Originalgröße nötig, sonst nicht lesbar; 3 Galeriebilder fehlen"
+09;Vergangene Konzerte und Termine;https://www.ravenstein-hollaender.de/vergangene-konzerte-und-termine/;seiten/09-vergangene-konzerte-und-termine.md;ja;18;18;0;Sammlung Konzerte (vergangen);;;
+10;Unterricht;https://www.ravenstein-hollaender.de/unterricht/;seiten/10-unterricht.md;ja;0;0;0;Einzelseite;;;
+11;Links und Adressen;https://www.ravenstein-hollaender.de/links-und-adressen/;seiten/11-links-und-adressen.md;ja;0;0;0;Einzelseite;;;
+12;Gästebuch;https://www.ravenstein-hollaender.de/g%C3%A4stebuch/;seiten/12-gaestebuch.md;ja;1;1;0;entfällt;;;"Wird laut Entscheidung nicht migriert; Inhalt nur archiviert"
+13;Kontakt;https://www.ravenstein-hollaender.de/kontakt/;seiten/13-kontakt.md;ja;1;1;0;Kontaktseite (neues Formular);;;"Formular wird ersetzt; Zähler/Facebook-Button entfallen"
+14;Impressum;https://www.ravenstein-hollaender.de/impressum/;seiten/14-impressum.md;ja;0;0;0;Einzelseite;;;"ACHTUNG: sichtbarer Text raho@ravenstein-hollaender.de, aber mailto-Ziel raho@meocom-online.de – klären; Datenschutzerklärung fehlt"
+15;NOTENDATEIEN;https://www.ravenstein-hollaender.de/impressum/notendateien/;seiten/15-impressum-notendateien.md;ja;0;0;0;Downloads;;;"Versteckte Seite (robots.txt: Disallow); PDF per OneDrive-Link"

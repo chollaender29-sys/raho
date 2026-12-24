@@ -1,0 +1,6 @@
+dist/
+dist-ionos/
+ionos-paket/
+__pycache__/
+*.pyc
+.venv/
